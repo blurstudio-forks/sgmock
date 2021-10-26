@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name='sgmock',
-    version='0.1-dev',
+    version='0.1.dev1',
     description='Mock Shotgun server for unit testing.',
     url='http://github.com/westernx/sgmock',
 
