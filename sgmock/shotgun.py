@@ -13,6 +13,7 @@ from .exceptions import ShotgunError, Fault
 from .filters import filter_entities
 from . import events
 from .utils import is_entity, minimize
+import six
 
 _no_arg_sentinel = object()
 
@@ -172,7 +173,7 @@ class Shotgun(object):
                     return
                 return self._minimal_copy(data)
             res = {}
-            for k, v in data.iteritems():
+            for k, v in six.iteritems(data):
                 res[k] = self._reduce_links(v)
             return res
         if isinstance(data, (list, tuple)):
@@ -235,7 +236,7 @@ class Shotgun(object):
             log.info('create(%r, %r) -> %d' % (entity_type, data, entity['id']))
         if _generate_events and self._generate_events:
             events.generate_for_create(self, entity)
-        return self._minimal_copy(entity, itertools.chain(data.iterkeys(), return_fields or ()))
+        return self._minimal_copy(entity, itertools.chain(six.iterkeys(data), return_fields or ()))
 
     def update(self, entity_type, entity_id, data, _generate_events=True):
 
@@ -290,7 +291,7 @@ class Shotgun(object):
         """
 
         store = self._deleted if retired_only else self._store
-        entities = store[entity_type].itervalues()
+        entities = six.itervalues(store[entity_type])
         entities = filter_entities(filters, entities)
 
         # Very rough paging.
@@ -340,7 +341,7 @@ class Shotgun(object):
 
             try:
                 args = tuple(request[name] for name in arg_names)
-            except KeyError, e:
+            except KeyError as e:
                 raise ShotgunError('%s request missing %s; %r' % (type_, e.args[0], request))
 
             responses.append(getattr(self, type_)(*args))
@@ -419,7 +420,7 @@ class Shotgun(object):
         :param \**kwargs: All kwargs are passed to json.load
         """
         try:
-            strtype = basestring
+            strtype = six.string_types
         except NameError:
             # using Python 3
             strtype = str

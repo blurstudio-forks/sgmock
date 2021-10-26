@@ -1,3 +1,4 @@
+import six
 _required = object()
 
 
@@ -92,14 +93,14 @@ class Fixture(object):
         data = data or kwargs
         
         filters = []
-        for k, v in data.iteritems():
+        for k, v in six.iteritems(data):
             filters.append((k, 'is', v))
-        entity = self.shotgun.find_one(entity_type, filters, data.keys())
+        entity = self.shotgun.find_one(entity_type, filters, list(data.keys()))
         if entity:
             return entity
         data = data.copy()
         data.pop('id', None)
-        return self.create(entity_type, data, data.keys())
+        return self.create(entity_type, data, list(data.keys()))
     
     def default_steps(self):
         """Return a dict mapping short_names to entities for a default set of steps.
@@ -153,7 +154,7 @@ class _Creator(object):
         
         if self.parent:
             self.parent.prepare_child(self.entity_type, kwargs)
-        raw = self.fixture.create(self.entity_type, kwargs, kwargs.keys())
+        raw = self.fixture.create(self.entity_type, kwargs, list(kwargs.keys()))
         return constructor(self.fixture, self.parent, raw)
 
 
@@ -221,7 +222,7 @@ class _Asset(_Entity):
 
 _entity_types = dict(
     (name[1:], value)
-    for name, value in globals().iteritems()
+    for name, value in six.iteritems(globals())
     if isinstance(value, type) and issubclass(value, _Entity)
 )
 

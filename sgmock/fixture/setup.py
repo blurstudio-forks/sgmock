@@ -1,6 +1,7 @@
 import random
 
 from .base import Fixture
+from six.moves import range
 
 
 # From various online generators.
@@ -48,18 +49,18 @@ def full(sg):
     random.shuffle(project_names)
     random.shuffle(sequence_names)
     
-    for proj_i in xrange(4):
+    for proj_i in range(4):
         proj = fix.Project(project_names.pop())
         
-        for seq_i in xrange(random.randint(3, 8)):
+        for seq_i in range(random.randint(3, 8)):
             seq = proj.Sequence(sequence_names.pop())
-            for shot_i in xrange(random.randint(3, 8)):
+            for shot_i in range(random.randint(3, 8)):
                 shot = seq.Shot('%s_%03d' % (seq['code'], shot_i + 1))
                 for step_code in ('Online', 'MM', 'Anm', 'Light', 'Comp'):
                     shot.Task('Do %s Work' % step_code, steps[step_code])
 
         random.shuffle(asset_specs)
-        for asset_i in xrange(random.randint(5, 9)):
+        for asset_i in range(random.randint(5, 9)):
             type_, code = asset_specs[asset_i]
             asset = proj.Asset(code, type_)
             

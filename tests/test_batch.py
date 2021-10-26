@@ -1,4 +1,5 @@
 from common import *
+from six.moves import range
 
 
 class TestBatch(TestCase):
@@ -13,7 +14,7 @@ class TestBatch(TestCase):
             request_type='create',
             entity_type=type_,
             data=dict(i=i),
-        ) for i in xrange(count)])
+        ) for i in range(count)])
         
         self.assertEqual(len(result), count)
         for entity in result:
