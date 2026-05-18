@@ -394,8 +394,8 @@ class Shotgun(object):
         kwargs are passed to json.dump. Do not pass a object to be
         serialized it is provided automatically.
 
-        :param \*args: All args are passed to json.load
-        :param \**kwargs: All kwargs are passed to json.load
+        :param *args: All args are passed to json.load
+        :param **kwargs: All kwargs are passed to json.load
         """
         if kwargs.get('default', None) is None:
             def serialize(value):
@@ -416,8 +416,8 @@ class Shotgun(object):
         Automatically converts isoformat datetime strings(including
         trailing z) to datetime objects.
 
-        :param \*args: All args are passed to json.load
-        :param \**kwargs: All kwargs are passed to json.load
+        :param *args: All args are passed to json.load
+        :param **kwargs: All kwargs are passed to json.load
         """
         try:
             strtype = six.string_types
@@ -432,7 +432,7 @@ class Shotgun(object):
         for entity_type, entities in objects.items():
             # json keys must be strings.
             ids = set()
-            for sid in entities.keys():
+            for sid in list(entities.keys()):
                 # Convert the string id from json to the expected int value
                 entity_id = int(sid)
                 ids.add(entity_id)
@@ -444,10 +444,10 @@ class Shotgun(object):
                         # Convert isoformat datestrings to dattime objects
                         pattern = (
                             # Date
-                            '(?P<year>\d{4})-(?P<month>\d{2})-(?P<day>\d{2})'
+                            r'(?P<year>\d{4})-(?P<month>\d{2})-(?P<day>\d{2})'
                             # Time
-                            '(?:T(?P<hour>\d{2}):(?P<minute>\d{2}):'
-                            '(?P<second>\d{2})(?:.(?P<microsecond>\d{6}))?Z)?'
+                            r'(?:T(?P<hour>\d{2}):(?P<minute>\d{2}):'
+                            r'(?P<second>\d{2})(?:.(?P<microsecond>\d{6}))?Z)?'
                         )
                         match = re.match(pattern, value)
                         if match:
