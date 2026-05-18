@@ -15,7 +15,7 @@ setup(
     entry_points={'console_scripts': '''
         sgmock-server = sgmock.server:main
     '''},
-    
+    python_requires='>=3.7',
     classifiers=[
         'Intended Audience :: Developers',
         'License :: OSI Approved :: BSD License',
