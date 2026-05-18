@@ -1,5 +1,3 @@
-from __future__ import absolute_import
-
 from unittest import TestCase as BaseTestCase
 import os
 import sys
