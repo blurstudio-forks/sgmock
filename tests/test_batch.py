@@ -1,5 +1,4 @@
 from common import *
-from six.moves import range
 
 
 class TestBatch(TestCase):

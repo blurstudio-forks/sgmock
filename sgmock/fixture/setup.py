@@ -1,8 +1,6 @@
 import random
 
 from .base import Fixture
-from six.moves import range
-
 
 # From various online generators.
 project_names = [

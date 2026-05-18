@@ -1,5 +1,4 @@
 import datetime
-import six
 
 
 def generate_for_create(sg, entity):
@@ -22,7 +21,7 @@ def generate_for_update(sg, entity, old_values=None, new_values=None, extra_meta
     project = entity.get('project')
     old_values = old_values or {}
     new_values = new_values or entity
-    for key, new_value in six.iteritems(new_values):
+    for key, new_value in new_values.items():
         if key in ('type', 'id', 'created_at', 'updated_at', 'created_by', 'updated_by'):
             continue
         old_value = old_values.get(key)

@@ -1,15 +1,14 @@
 from datetime import datetime
 
 from .exceptions import Fault, MockError
-import six
 
 _filters = {}
 
 
 def match_types(a, b):
-    if isinstance(a, datetime) and isinstance(b, six.string_types):
+    if isinstance(a, datetime) and isinstance(b, str):
         return (a.strftime('%Y-%m-%dT%H:%M:%SZ'), b)
-    if isinstance(a, six.string_types) and isinstance(b, datetime):
+    if isinstance(a, str) and isinstance(b, datetime):
         return (a, b.strftime('%Y-%m-%dT%H:%M:%SZ'))
     else:
         return a, b

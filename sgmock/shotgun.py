@@ -13,7 +13,6 @@ from .exceptions import ShotgunError, Fault
 from .filters import filter_entities
 from . import events
 from .utils import is_entity, minimize
-import six
 
 _no_arg_sentinel = object()
 
@@ -173,7 +172,7 @@ class Shotgun(object):
                     return
                 return self._minimal_copy(data)
             res = {}
-            for k, v in six.iteritems(data):
+            for k, v in data.items():
                 res[k] = self._reduce_links(v)
             return res
         if isinstance(data, (list, tuple)):
@@ -236,7 +235,7 @@ class Shotgun(object):
             log.info('create(%r, %r) -> %d' % (entity_type, data, entity['id']))
         if _generate_events and self._generate_events:
             events.generate_for_create(self, entity)
-        return self._minimal_copy(entity, itertools.chain(six.iterkeys(data), return_fields or ()))
+        return self._minimal_copy(entity, itertools.chain(data.keys(), return_fields or ()))
 
     def update(self, entity_type, entity_id, data, _generate_events=True):
 
@@ -291,7 +290,7 @@ class Shotgun(object):
         """
 
         store = self._deleted if retired_only else self._store
-        entities = six.itervalues(store[entity_type])
+        entities = store[entity_type].values()
         entities = filter_entities(filters, entities)
 
         # Very rough paging.
@@ -419,12 +418,6 @@ class Shotgun(object):
         :param *args: All args are passed to json.load
         :param **kwargs: All kwargs are passed to json.load
         """
-        try:
-            strtype = six.string_types
-        except NameError:
-            # using Python 3
-            strtype = str
-
         objects = json.load(*args, **kwargs)
         entity_ids = collections.defaultdict(int)
 
@@ -440,7 +433,7 @@ class Shotgun(object):
 
                 for field in entities[entity_id]:
                     value = entities[entity_id][field]
-                    if isinstance(value, strtype):
+                    if isinstance(value, str):
                         # Convert isoformat datestrings to dattime objects
                         pattern = (
                             # Date

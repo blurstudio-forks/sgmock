@@ -1,5 +1,4 @@
 from common import *
-import six
 
 
 class TestFixtures(TestCase):
@@ -10,11 +9,11 @@ class TestFixtures(TestCase):
 
         fix.create('Project', dict(name='this is the name'))
         self.assertEqual(len(fix.created), 1)
-        self.assertEqual(sum(len(x) for x in six.itervalues(sg._store)), 1)
+        self.assertEqual(sum(len(x) for x in sg._store.values()), 1)
 
         fix.delete_all()
         self.assertEqual(len(fix.created), 0)
-        self.assertEqual(sum(len(x) for x in six.itervalues(sg._store)), 0)
+        self.assertEqual(sum(len(x) for x in sg._store.values()), 0)
 
     def test_find_or_create(self):
 
@@ -101,8 +100,8 @@ class TestFixtures(TestCase):
         task = shot.Task('Animate something', step=step)
 
         self.assertEqual(len(fix.created), 5)
-        self.assertEqual(sum(len(x) for x in six.itervalues(sg._store)), 5)
+        self.assertEqual(sum(len(x) for x in sg._store.values()), 5)
 
         fix.delete_all()
         self.assertEqual(len(fix.created), 0)
-        self.assertEqual(sum(len(x) for x in six.itervalues(sg._store)), 0)
+        self.assertEqual(sum(len(x) for x in sg._store.values()), 0)

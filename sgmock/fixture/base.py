@@ -1,4 +1,3 @@
-import six
 _required = object()
 
 
@@ -93,7 +92,7 @@ class Fixture(object):
         data = data or kwargs
         
         filters = []
-        for k, v in six.iteritems(data):
+        for k, v in data.items():
             filters.append((k, 'is', v))
         entity = self.shotgun.find_one(entity_type, filters, list(data.keys()))
         if entity:
@@ -222,7 +221,7 @@ class _Asset(_Entity):
 
 _entity_types = dict(
     (name[1:], value)
-    for name, value in six.iteritems(globals())
+    for name, value in globals().items()
     if isinstance(value, type) and issubclass(value, _Entity)
 )
 
